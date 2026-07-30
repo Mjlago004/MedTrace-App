@@ -1,0 +1,269 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   MedTrace Design Tokens
+   Single source of truth for colour, elevation, motion and radii.
+   Consumed as Tailwind utilities (bg-surface, text-ink-muted, shadow-card ...).
+   ========================================================================== */
+@theme {
+  /* --- Neutral / surface ramp ------------------------------------------ */
+  --color-canvas: oklch(97.8% 0.004 250);
+  --color-surface: oklch(100% 0 0);
+  --color-surface-sunken: oklch(96.5% 0.005 250);
+
+  /* --- Ink (text) ------------------------------------------------------- */
+  --color-ink: oklch(21% 0.02 255);
+  --color-ink-soft: oklch(38% 0.018 255);
+  --color-ink-muted: oklch(55% 0.015 255);
+  --color-ink-faint: oklch(68% 0.012 255);
+  --color-ink-invert: oklch(99% 0 0);
+
+  /* --- Borders ---------------------------------------------------------- */
+  --color-line: oklch(92% 0.006 255);
+  --color-line-strong: oklch(86% 0.008 255);
+
+  /* --- Brand (primary action) ------------------------------------------ */
+  --color-brand-50: oklch(97% 0.018 255);
+  --color-brand-100: oklch(93.5% 0.04 255);
+  --color-brand-200: oklch(88% 0.07 255);
+  --color-brand-300: oklch(80% 0.11 255);
+  --color-brand-400: oklch(70% 0.15 255);
+  --color-brand-500: oklch(60% 0.18 255);
+  --color-brand-600: oklch(53% 0.19 258);
+  --color-brand-700: oklch(45% 0.17 258);
+  --color-brand-800: oklch(37% 0.13 258);
+  --color-brand-900: oklch(30% 0.09 258);
+
+  /* --- Semantic status -------------------------------------------------- */
+  --color-ok-50: oklch(96.5% 0.03 165);
+  --color-ok-100: oklch(92% 0.06 165);
+  --color-ok-200: oklch(86% 0.09 165);
+  --color-ok-500: oklch(65% 0.14 165);
+  --color-ok-600: oklch(56% 0.13 165);
+  --color-ok-700: oklch(46% 0.11 165);
+
+  --color-warn-50: oklch(97% 0.035 85);
+  --color-warn-100: oklch(93% 0.075 85);
+  --color-warn-200: oklch(87% 0.11 85);
+  --color-warn-500: oklch(76% 0.16 75);
+  --color-warn-600: oklch(66% 0.15 65);
+  --color-warn-700: oklch(52% 0.12 60);
+
+  --color-danger-50: oklch(96.5% 0.02 25);
+  --color-danger-100: oklch(92% 0.05 25);
+  --color-danger-200: oklch(86% 0.08 25);
+  --color-danger-500: oklch(62% 0.21 25);
+  --color-danger-600: oklch(55% 0.21 25);
+  --color-danger-700: oklch(46% 0.18 25);
+
+  --color-info-50: oklch(96.5% 0.02 265);
+  --color-info-100: oklch(92% 0.05 265);
+  --color-info-500: oklch(62% 0.16 265);
+  --color-info-600: oklch(53% 0.17 265);
+  --color-info-700: oklch(44% 0.15 265);
+
+  --color-accent-50: oklch(96.5% 0.025 300);
+  --color-accent-100: oklch(92% 0.055 300);
+  --color-accent-500: oklch(60% 0.19 300);
+  --color-accent-600: oklch(52% 0.2 300);
+  --color-accent-700: oklch(44% 0.18 300);
+
+  /* --- Typography ------------------------------------------------------- */
+  --font-sans:
+    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-mono:
+    ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --text-2xs: 0.6875rem; /* 11px – dense metadata only */
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem; /* 12px */
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.8125rem; /* 13px – dense operator tables */
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem; /* 14px – default body */
+  --text-base--line-height: 1.375rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.125rem;
+  --text-xl--line-height: 1.625rem;
+  --text-2xl: 1.375rem;
+  --text-2xl--line-height: 1.875rem;
+  --text-3xl: 1.75rem;
+  --text-3xl--line-height: 2.125rem;
+
+  /* --- Radii ------------------------------------------------------------ */
+  --radius-card: 0.875rem;
+  --radius-control: 0.625rem;
+
+  /* --- Elevation -------------------------------------------------------- */
+  --shadow-card: 0 1px 2px 0 oklch(21% 0.02 255 / 0.05), 0 1px 3px 0 oklch(21% 0.02 255 / 0.04);
+  --shadow-raised:
+    0 2px 4px -1px oklch(21% 0.02 255 / 0.06), 0 8px 20px -6px oklch(21% 0.02 255 / 0.12);
+  --shadow-overlay:
+    0 12px 32px -8px oklch(21% 0.02 255 / 0.22), 0 4px 8px -4px oklch(21% 0.02 255 / 0.12);
+
+  /* --- Motion ----------------------------------------------------------- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-fade-in: fade-in 160ms var(--ease-out-soft) both;
+  --animate-scale-in: scale-in 180ms var(--ease-out-soft) both;
+  --animate-slide-up: slide-up 220ms var(--ease-out-soft) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* ==========================================================================
+   Base layer
+   ========================================================================== */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Numeric data must never jitter between renders. */
+  table,
+  .tabular,
+  input[type='number'] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    letter-spacing: -0.011em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* One consistent, always-visible keyboard focus treatment. */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-radius: var(--radius-control);
+  }
+
+  ::selection {
+    background-color: var(--color-brand-500);
+    color: var(--color-ink-invert);
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  [disabled],
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+}
+
+@layer utilities {
+  /* Hidden scrollbar for horizontal tab strips. */
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Slim scrollbar for scroll regions inside cards. */
+  .scrollbar-slim {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+  .scrollbar-slim::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-slim::-webkit-scrollbar-thumb {
+    background-color: var(--color-line-strong);
+    border-radius: 9999px;
+  }
+  .scrollbar-slim::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* Skip link — visible only when focused. */
+  .skip-link {
+    position: absolute;
+    left: 0.75rem;
+    top: 0.5rem;
+    z-index: 100;
+    transform: translateY(-180%);
+    transition: transform 140ms var(--ease-out-soft);
+  }
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+}
+
+/* Respect the user's reduced-motion preference across every animation. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

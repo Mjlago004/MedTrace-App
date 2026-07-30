@@ -1,0 +1,6 @@
+{
+  "name": "MedTrace - Medical Critical Illness System",
+  "description": "Enterprise occupational health & critical illness traceability platform for multi-contractor industrial projects, tracking chronic conditions, clinic follow-ups, fitness-to-work status, call escalations, and executive HSE analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
